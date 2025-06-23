@@ -1,0 +1,8 @@
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\x64\pdfium.dll
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\PreciodeImpresion.exe
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\PreciodeImpresion.dll
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\PreciodeImpresion.deps.json
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\PreciodeImpresion.runtimeconfig.json
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\PreciodeImpresion.pdb
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\PdfiumViewer.dll
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\Programa\nl\PdfiumViewer.resources.dll

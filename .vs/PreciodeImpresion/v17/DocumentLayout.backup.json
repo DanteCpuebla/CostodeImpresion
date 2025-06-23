@@ -1,0 +1,86 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|c:\\users\\sain\\documents\\curso\\control de impresion\\precio\\preciodeimpresion\\inicio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|solutionrelative:inicio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|c:\\users\\sain\\documents\\curso\\control de impresion\\precio\\preciodeimpresion\\inicio.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|solutionrelative:inicio.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|c:\\users\\sain\\documents\\curso\\control de impresion\\precio\\preciodeimpresion\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|c:\\users\\sain\\documents\\curso\\control de impresion\\precio\\preciodeimpresion\\inicio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3C8437D3-CF4F-4BBF-9336-7C4D9A6D7C03}|PreciodeImpresion.csproj|solutionrelative:inicio.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Inicio.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Inicio.Designer.cs",
+              "RelativeDocumentMoniker": "Inicio.Designer.cs",
+              "ToolTip": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Inicio.Designer.cs",
+              "RelativeToolTip": "Inicio.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-18T21:34:42.252Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T19:05:12.098Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Inicio.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Inicio.cs",
+              "RelativeDocumentMoniker": "Inicio.cs",
+              "ToolTip": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Inicio.cs [Dise\u00F1o]",
+              "RelativeToolTip": "Inicio.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-16T19:24:42.464Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Inicio.cs",
+              "DocumentMoniker": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Inicio.cs",
+              "RelativeDocumentMoniker": "Inicio.cs",
+              "ToolTip": "C:\\Users\\SAIN\\Documents\\CURSO\\Control de impresion\\Precio\\PreciodeImpresion\\Inicio.cs",
+              "RelativeToolTip": "Inicio.cs",
+              "ViewState": "AgIAAB0BAAAAAAAAAAD4vyQBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-17T18:28:19.216Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
