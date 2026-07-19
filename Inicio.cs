@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Drawing.Printing;
+using PreciodeImpresion.Impresion;
+using PreciodeImpresion.Modelos;
 using PreciodeImpresion.Procesadores;
 using PdfiumViewer;
 
@@ -11,7 +13,7 @@ namespace PreciodeImpresion
     {
         decimal totalGlobal = 0;
         bool modoColor = true;
-        bool modoBN = true;
+        private readonly List<TrabajoImpresion> trabajosImpresion = new();
         private string ultimaImpresoraSeleccionada = ""; // Variable para guardar la última impresora seleccionada
         List<string> archivosProcesados = new List<string>(); // Nueva lista para almacenar archivos
         private readonly List<IProcesadorArchivo> procesadores = new()
@@ -19,6 +21,7 @@ namespace PreciodeImpresion
             new ProcesadorPdf(),
             new ProcesadorImagen()
         };
+        private readonly ServicioImpresion servicioImpresion = new();
 
 
         public Inicio()
@@ -58,8 +61,9 @@ namespace PreciodeImpresion
         {
             listBoxArchivos.Items.Clear();
             totalGlobal = 0;
+            trabajosImpresion.Clear();
 
-            foreach (string ruta in archivosProcesados) // Mismo nombre aquí
+            foreach (string ruta in archivosProcesados.ToArray())
             {
                 ProcesarArchivo(ruta);
                 AjustarAnchoListBox();
@@ -108,10 +112,11 @@ namespace PreciodeImpresion
             string nombreMostrado = TruncarNombreArchivo(nombreArchivo, 10); // ajusta el largo deseado
 
             decimal totalArchivo;
+            int numeroPaginas;
 
             try
             {
-                totalArchivo = CalcularPrecioArchivo(ruta, nombreArchivo);
+                (totalArchivo, numeroPaginas) = CalcularPrecioArchivo(ruta, nombreArchivo);
             }
             catch (Exception ex)
             {
@@ -124,6 +129,15 @@ namespace PreciodeImpresion
                 return;
             }
             totalGlobal += totalArchivo;
+            trabajosImpresion.Add(new TrabajoImpresion
+            {
+                RutaArchivo = ruta,
+                NombreArchivo = nombreArchivo,
+                Modo = modoColor ? ModoImpresion.Color : ModoImpresion.BlancoNegro,
+                PrecioCalculado = totalArchivo,
+                NumeroPaginas = numeroPaginas
+            });
+
 
             listBoxArchivos.Items.Add($"{nombreMostrado} - TOTAL: ${totalArchivo:F2}");
             listBoxArchivos.Items.Add("---------------------------------");
@@ -142,12 +156,13 @@ namespace PreciodeImpresion
             lblPrecio.Text = $"Total: ${totalGlobal:F2}";
         }
 
-        private decimal CalcularPrecioArchivo(string ruta, string nombreArchivo)
+        private (decimal Total, int NumeroPaginas) CalcularPrecioArchivo(string ruta, string nombreArchivo)
         {
             IProcesadorArchivo procesador = procesadores.First(procesador => procesador.PuedeProcesar(ruta));
 
             EliminarEntradasAnteriores(nombreArchivo);
 
+            int numeroPaginas = 0;
             decimal totalArchivo = procesador.Procesar(
                 ruta,
                 image =>
@@ -157,10 +172,13 @@ namespace PreciodeImpresion
                     return CalcularPrecioPorDensidad(densidad);
                 },
                 (numeroPagina, precioPagina) =>
-                    MostrarPrecioPagina(nombreArchivo, numeroPagina, precioPagina));
+                {
+                    numeroPaginas = Math.Max(numeroPaginas, numeroPagina);
+                    MostrarPrecioPagina(nombreArchivo, numeroPagina, precioPagina);
+                });
 
             MostrarTotalArchivo(nombreArchivo, totalArchivo);
-            return totalArchivo;
+            return (totalArchivo, numeroPaginas);
         }
 
         private decimal CalcularPrecioPDFConDensidad(string rutaPDF, string nombreArchivo)
@@ -266,8 +284,8 @@ namespace PreciodeImpresion
             densidad = Math.Max(0, Math.Min(1, densidad));
 
             // Rangos de precios
-            decimal precioMinimo = modoBN ? 3.00m : 1.00m;
-            decimal precioMaximo = modoColor ? 7.00m : 3.00m;
+            decimal precioMinimo = 1.00m;
+            decimal precioMaximo = modoColor ? 7.00m : 1.00m;
 
             // Calcular precio proporcional y redondear
             decimal precio = precioMinimo + (decimal)densidad * (precioMaximo - precioMinimo);
@@ -295,6 +313,7 @@ namespace PreciodeImpresion
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             archivosProcesados.Clear();
+            trabajosImpresion.Clear();
             listBoxArchivos.Items.Clear();
             totalGlobal = 0;
             ActualizarTotal();
@@ -315,10 +334,11 @@ namespace PreciodeImpresion
         }
         private void cbImpresoras_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cbImpresoras.SelectedItem != null && cbImpresoras.SelectedItem.ToString() != "" || cbImpresoras.SelectedItem.ToString() != "Seleccione una impresora")
+            string? seleccion = cbImpresoras.SelectedItem?.ToString();
+            if (!string.IsNullOrWhiteSpace(seleccion) && seleccion != "Seleccione una impresora")
             {
                 // Si se selecciona una impresora válida, actualizamos la última selección
-                ultimaImpresoraSeleccionada = cbImpresoras.SelectedItem.ToString();
+                ultimaImpresoraSeleccionada = seleccion;
 
             }
             else
@@ -332,6 +352,76 @@ namespace PreciodeImpresion
 
         private void btnImprimir_Click(object sender, EventArgs e)
         {
+            if (trabajosImpresion.Count == 0)
+            {
+                MessageBox.Show("No hay archivos calculados para imprimir.", "Sin archivos",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string? nombreImpresora = cbImpresoras.SelectedItem?.ToString();
+            if (string.IsNullOrWhiteSpace(nombreImpresora) ||
+                nombreImpresora == "Seleccione una impresora")
+            {
+                MessageBox.Show("Selecciona una impresora antes de continuar.", "Impresora requerida",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            bool requiereColor = trabajosImpresion.Any(t => t.Modo == ModoImpresion.Color);
+            if (!servicioImpresion.ValidarImpresora(nombreImpresora, requiereColor, out string mensaje))
+            {
+                MessageBox.Show(mensaje, "Impresora no disponible",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            List<TrabajoImpresion> inexistentes = trabajosImpresion
+                .Where(t => !File.Exists(t.RutaArchivo))
+                .ToList();
+            if (inexistentes.Count > 0)
+            {
+                MessageBox.Show("Uno o mas archivos ya no existen en su ubicacion original.",
+                    "Archivos no encontrados", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int paginas = trabajosImpresion.Sum(t => t.NumeroPaginas);
+            string modo = requiereColor ? "Color" : "Blanco y negro";
+            DialogResult confirmacion = MessageBox.Show(
+                $"Se enviaran {trabajosImpresion.Count} archivo(s), {paginas} pagina(s), " +
+                $"en modo {modo} a:\n{nombreImpresora}\n\nTotal calculado: ${totalGlobal:F2}\n\n?Continuar?",
+                "Confirmar impresion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirmacion != DialogResult.Yes)
+                return;
+
+            btnImprimir.Enabled = false;
+            var errores = new List<string>();
+            try
+            {
+                foreach (TrabajoImpresion trabajo in trabajosImpresion)
+                {
+                    try
+                    {
+                        servicioImpresion.Imprimir(trabajo, nombreImpresora);
+                    }
+                    catch (Exception ex)
+                    {
+                        errores.Add($"{trabajo.NombreArchivo}: {ex.Message}");
+                    }
+                }
+            }
+            finally
+            {
+                btnImprimir.Enabled = true;
+            }
+
+            string resultado = errores.Count == 0
+                ? "Los archivos fueron enviados a la cola de impresion."
+                : $"Algunos archivos no pudieron enviarse:\n\n{string.Join("\n", errores)}";
+            MessageBox.Show(resultado, "Resultado de impresion", MessageBoxButtons.OK,
+                errores.Count == 0 ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
 
         }
 

@@ -7,7 +7,6 @@ C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\bin\
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\bin\Release\net8.0-windows\PdfiumViewer.dll
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\bin\Release\net8.0-windows\nl\PdfiumViewer.resources.dll
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.csproj.AssemblyReference.cache
-C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.Form1.resources
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.csproj.GenerateResource.cache
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.AssemblyInfoInputs.cache
@@ -20,3 +19,5 @@ C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.genruntimeconfig.cache
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\ref\PreciodeImpresion.dll
 C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.Properties.Resources.resources
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.Inicio.resources
+C:\Users\SAIN\Documents\CURSO\Control de impresion\Precio\PreciodeImpresion\obj\Release\net8.0-windows\PreciodeImpresion.sourcelink.json
