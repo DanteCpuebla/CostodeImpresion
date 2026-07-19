@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Drawing.Printing;
+using PreciodeImpresion.Procesadores;
 using PdfiumViewer;
 
 namespace PreciodeImpresion
@@ -10,8 +11,15 @@ namespace PreciodeImpresion
     {
         decimal totalGlobal = 0;
         bool modoColor = true;
+        bool modoBN = true;
         private string ultimaImpresoraSeleccionada = ""; // Variable para guardar la última impresora seleccionada
         List<string> archivosProcesados = new List<string>(); // Nueva lista para almacenar archivos
+        private readonly List<IProcesadorArchivo> procesadores = new()
+        {
+            new ProcesadorPdf(),
+            new ProcesadorImagen()
+        };
+
 
         public Inicio()
         {
@@ -71,14 +79,26 @@ namespace PreciodeImpresion
 
         private void PanelDrop_DragDrop(object sender, DragEventArgs e)
         {
-            string[] archivos = (string[])e.Data.GetData(DataFormats.FileDrop);
+            string[] archivos = (string[])e.Data.GetData(DataFormats.FileDrop)!;
 
             foreach (string ruta in archivos)
             {
-                if (Path.GetExtension(ruta).ToLower() == ".pdf")
+                if (Directory.Exists(ruta))
+                    continue;
+
+                if (procesadores.Any(procesador => procesador.PuedeProcesar(ruta)))
                 {
-                    archivosProcesados.Add(ruta); // Usando el mismo nombre
+                    archivosProcesados.Add(ruta);
                     ProcesarArchivo(ruta);
+                }
+                else
+                {
+                    MessageBox.Show(
+                        $"El formato '{Path.GetExtension(ruta)}' aun no es compatible.\n\n" +
+                        "Formatos admitidos: PDF, JPG, JPEG, PNG, BMP, GIF, TIF y TIFF.",
+                        "Formato no compatible",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
                 }
             }
         }
@@ -87,7 +107,22 @@ namespace PreciodeImpresion
             string nombreArchivo = Path.GetFileName(ruta);
             string nombreMostrado = TruncarNombreArchivo(nombreArchivo, 10); // ajusta el largo deseado
 
-            decimal totalArchivo = CalcularPrecioPDFConDensidad(ruta, nombreArchivo);
+            decimal totalArchivo;
+
+            try
+            {
+                totalArchivo = CalcularPrecioArchivo(ruta, nombreArchivo);
+            }
+            catch (Exception ex)
+            {
+                archivosProcesados.Remove(ruta);
+                MessageBox.Show(
+                    $"No fue posible procesar '{nombreArchivo}'.\n\n{ex.Message}",
+                    "Error al procesar archivo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
             totalGlobal += totalArchivo;
 
             listBoxArchivos.Items.Add($"{nombreMostrado} - TOTAL: ${totalArchivo:F2}");
@@ -105,6 +140,27 @@ namespace PreciodeImpresion
         {
             AjustarAnchoListBox();
             lblPrecio.Text = $"Total: ${totalGlobal:F2}";
+        }
+
+        private decimal CalcularPrecioArchivo(string ruta, string nombreArchivo)
+        {
+            IProcesadorArchivo procesador = procesadores.First(procesador => procesador.PuedeProcesar(ruta));
+
+            EliminarEntradasAnteriores(nombreArchivo);
+
+            decimal totalArchivo = procesador.Procesar(
+                ruta,
+                image =>
+                {
+                    float densidad = CalcularDensidadMedia(image);
+                    Debug.WriteLine($"Densidad: {densidad:F2}");
+                    return CalcularPrecioPorDensidad(densidad);
+                },
+                (numeroPagina, precioPagina) =>
+                    MostrarPrecioPagina(nombreArchivo, numeroPagina, precioPagina));
+
+            MostrarTotalArchivo(nombreArchivo, totalArchivo);
+            return totalArchivo;
         }
 
         private decimal CalcularPrecioPDFConDensidad(string rutaPDF, string nombreArchivo)
@@ -174,18 +230,21 @@ namespace PreciodeImpresion
                     {
                         Color pixel = bmp.GetPixel(x, y);
 
-                        // Ignorar píxeles casi blancos (fondo)
-                        if (pixel.R > 255 && pixel.G > 255 && pixel.B > 255)
-                            continue;
+                        bool esFondoBlanco =
+                            pixel.R >= 250 &&
+                            pixel.G >= 250 &&
+                            pixel.B >= 250;
 
-                        float gris = (pixel.R + pixel.G + pixel.B) / 3f;
-                        float oscuridad = 1f - (gris / 255f);
-                        float saturacion = CalcularSaturacion(pixel);
+                        if (!esFondoBlanco)
+                        {
+                            float gris = (pixel.R + pixel.G + pixel.B) / 3f;
+                            float oscuridad = 1f - (gris / 255f);
+                            float saturacion = CalcularSaturacion(pixel);
 
-                        float densidad = (oscuridad * 3.3f + saturacion * 1.8f) / 1f;
+                            suma += oscuridad * 3.3f + saturacion * 1.8f;
+                        }
 
-                        suma += densidad;
-                        total++;
+                        total++; // El fondo cuenta como densidad cero
                     }
                 }
             }
@@ -207,8 +266,8 @@ namespace PreciodeImpresion
             densidad = Math.Max(0, Math.Min(1, densidad));
 
             // Rangos de precios
-            decimal precioMinimo = 1.00m;
-            decimal precioMaximo = modoColor ? 7.00m : 1.00m;
+            decimal precioMinimo = modoBN ? 3.00m : 1.00m;
+            decimal precioMaximo = modoColor ? 7.00m : 3.00m;
 
             // Calcular precio proporcional y redondear
             decimal precio = precioMinimo + (decimal)densidad * (precioMaximo - precioMinimo);
