@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PreciodeImpresion")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ef1baa9d4bd49210788c75156fea71cfb80151a1")]
 [assembly: System.Reflection.AssemblyProductAttribute("PreciodeImpresion")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PreciodeImpresion")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
